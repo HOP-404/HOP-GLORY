@@ -756,22 +756,16 @@ function switchTab(name, btn){
 }
 
 let _loadMeInFlight = false;
-
 async function loadMe(){
-    // Prevent overlapping session checks (the page also checks periodically).
     if(_loadMeInFlight) return false;
     _loadMeInFlight = true;
-
     try{
         const r = await fetch("/api/auth/me", {
-            method: "GET",
-            credentials: "same-origin",
-            cache: "no-store",
-            headers: { "Accept": "application/json" }
+            method:"GET",
+            credentials:"same-origin",
+            cache:"no-store",
+            headers:{"Accept":"application/json"}
         });
-
-        // Redirect only when the server explicitly says the session is unauthorized.
-        // Network errors and temporary server errors must not kick the user out.
         if(r.status === 401 || r.status === 403){
             location.replace("/");
             return false;
@@ -780,21 +774,11 @@ async function loadMe(){
             console.warn("Session check temporarily unavailable:", r.status);
             return false;
         }
-
-        let d;
-        try{
-            d = await r.json();
-        }catch(parseError){
-            console.warn("Session check returned invalid JSON:", parseError);
-            return false;
-        }
-
-        // A non-auth API/application error is not proof that the user's session expired.
+        const d = await r.json();
         if(!d || d.ok !== true){
-            console.warn("Session check did not confirm the session:", d);
+            console.warn("Session check did not confirm an active session.");
             return false;
         }
-
         me = d;
         _applyGeneratorStatus(d.generator_status);
         const dispName = d.username === "__owner__" ? "Owner" : (d.username === "__admin__" ? "Admin" : d.username);
@@ -809,8 +793,7 @@ async function loadMe(){
         updateLaunchButton();
         return true;
     }catch(e){
-        // Keep the current dashboard visible during temporary network/API failures.
-        console.warn("Session check failed temporarily; dashboard was not redirected:", e);
+        console.warn("Session check failed temporarily; keeping the dashboard open.", e);
         return false;
     }finally{
         _loadMeInFlight = false;
@@ -881,12 +864,13 @@ function _filterTeamsList(teams){
 }
 
 async function loadBots(){
-    // Do not load authenticated dashboard data until a session has been confirmed.
-    if(!me) return;
-    if(_loadingBots) return;
+    if(_loadingBots || !me) return;
     _loadingBots = true;
     try{
-        const [sr, tr] = await Promise.all([fetch("/api/stats", {credentials:"same-origin", cache:"no-store"}), fetch("/api/teams", {credentials:"same-origin", cache:"no-store"})]);
+        const [sr, tr] = await Promise.all([
+            fetch("/api/stats", {credentials:"same-origin", cache:"no-store"}),
+            fetch("/api/teams", {credentials:"same-origin", cache:"no-store"})
+        ]);
         if([401,403].includes(sr.status) || [401,403].includes(tr.status)){ location.replace("/"); return; }
         const d = await sr.json();
         const td = await tr.json();
@@ -1621,7 +1605,7 @@ function downloadSquadInfo(){
     const blob=new Blob([String.fromCharCode(65279)+lines.join(String.fromCharCode(13,10))],{type:"text/plain;charset=utf-8"});
     const url=URL.createObjectURL(blob),link=document.createElement("a");
     const safeId=currentSquadExport.clanId.replace(/[^a-z0-9_-]/gi,"_");
-    link.href=url;link.download="HOP-PRO-GLORY-Squad-"+(safeId||"info")+".txt";link.style.display="none";
+    link.href=url;link.download="HOP PRO-GLORY-Squad-"+(safeId||"info")+".txt";link.style.display="none";
     document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
     toast("Squad info file downloaded","success");
 }
@@ -1824,8 +1808,8 @@ document.addEventListener("click", e => {
     if(!e.target.closest("#avatar-menu") && !e.target.closest("#tb-avatar")) m.classList.remove("active");
 });
 
-function openBuyCredits(){ window.open("https://t.me/JIHADABIR", "_blank"); }
-function contactTelegram(){ window.open("https://t.me/JIHADABIR", "_blank"); closeNotice(); }
+function openBuyCredits(){ window.open("https://t.me/Alvin_Back", "_blank"); }
+function contactTelegram(){ window.open("https://t.me/Alvin_Back", "_blank"); closeNotice(); }
 function closeNotice(){
     const t = document.getElementById("notice-title").innerText;
     dismissedNotices.add(t);
@@ -1881,13 +1865,9 @@ setInterval(()=>{
 setInterval(()=>{ if(document.visibilityState === "visible") loadMe(); }, 25000);
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") loadBots(); });
 
-loadMe().then((sessionOK)=>{
-    if(sessionOK){
-        loadBots();
-        checkNotices();
-    }else{
-        console.warn("Dashboard waiting for a successful session check; it will retry automatically.");
-    }
+loadMe().then(ok=>{
+    if(ok){ loadBots(); checkNotices(); }
+    else console.warn("Dashboard is waiting for a successful session check; it will retry automatically.");
 });
 </script>
 </body>
