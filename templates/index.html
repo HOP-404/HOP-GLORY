@@ -164,6 +164,48 @@ img[src*="logo.png"], img[src*="guild-emblem"]{
 .tb-ic{--em-size:42px}.lg-ic{--em-size:48px}.gc-avatar{--em-size:56px}
 .ch-avatar{--em-size:54px}.gi-av{--em-size:46px}
 @media(max-width:480px){.tb-logo{--em-size:34px}.logo-box{--em-size:48px}.gc-avatar{--em-size:48px}}
+
+/* HOP GLORY PRO — compact neon page navigation */
+.hgp-page-nav{
+  position:sticky;top:0;z-index:850;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin:10px 0 18px;padding:9px 11px;border-radius:14px;
+  background:linear-gradient(115deg,rgba(10,18,30,.94),rgba(18,10,31,.92));
+  border:1px solid rgba(56,220,255,.28);
+  box-shadow:0 8px 28px rgba(0,0,0,.32),0 0 18px rgba(0,210,255,.08),inset 0 1px rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)
+}
+.hgp-page-nav .hgp-nav-label{
+  color:#9deeff;font:800 9px/1.2 Inter,sans-serif;letter-spacing:1.25px;
+  text-transform:uppercase;margin:0 5px 0 2px
+}
+.hgp-page-nav a,.hgp-page-nav button{
+  min-height:35px;padding:8px 12px;border-radius:9px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  color:#eafaff;text-decoration:none;font:800 11px/1 Inter,sans-serif;
+  background:linear-gradient(120deg,rgba(0,210,255,.13),rgba(157,91,255,.13));
+  border:1px solid rgba(83,218,255,.27);cursor:pointer;
+  box-shadow:inset 0 1px rgba(255,255,255,.08);
+  transition:transform .18s,border-color .18s,box-shadow .18s
+}
+.hgp-page-nav a:hover,.hgp-page-nav button:hover{
+  transform:translateY(-1px);border-color:rgba(91,236,255,.75);
+  box-shadow:0 0 15px rgba(0,210,255,.18),0 0 12px rgba(168,85,247,.12)
+}
+.hgp-page-nav a.hgp-current{
+  color:#06131a;background:linear-gradient(110deg,#67f5ff,#8d9bff 58%,#d18bff);
+  border-color:transparent;box-shadow:0 0 16px rgba(65,225,255,.22)
+}
+.hgp-page-nav .hgp-back{
+  color:#ffeaff;background:linear-gradient(110deg,rgba(255,65,180,.16),rgba(145,75,255,.18));
+  border-color:rgba(255,111,211,.38)
+}
+@media(max-width:520px){
+ .hgp-page-nav{gap:6px;padding:8px}
+ .hgp-page-nav .hgp-nav-label{width:100%;margin:0 0 2px}
+ .hgp-page-nav a,.hgp-page-nav button{flex:1 1 auto;padding:8px 9px;font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -183,6 +225,14 @@ img[src*="logo.png"], img[src*="guild-emblem"]{
       <button class="btn primary" id="add-account"><i class="fa-solid fa-plus"></i>Add account</button>
     </div>
   </header>
+
+<nav class="hgp-page-nav" aria-label="HOP GLORY page navigation">
+  <span class="hgp-nav-label"><i class="fa-solid fa-bolt"></i> HOP GLORY PRO</span>
+  <button class="hgp-back" type="button" onclick="if(history.length>1){history.back()}else{location.href='/dashboard'}"><i class="fa-solid fa-arrow-left"></i> Back</button>
+  <a href="/dashboard" class=""><i class="fa-solid fa-gauge-high"></i>Dashboard</a>
+  <a href="/index" class="hgp-current" aria-current="page"><i class="fa-solid fa-terminal"></i>Index</a>
+  <a href="/admin-panel" class=""><i class="fa-solid fa-shield-halved"></i>Admin</a>
+</nav>
 
   <section class="grid" aria-label="Overview">
     <article class="stat"><div class="label">Online / Bots</div><div class="value" id="s-accounts">—</div><div class="hint" id="s-online-hint">Loading workers…</div></article>
