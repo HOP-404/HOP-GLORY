@@ -164,6 +164,18 @@ img[src*="logo.png"], img[src*="guild-emblem"]{
 .tb-ic{--em-size:42px}.lg-ic{--em-size:48px}.gc-avatar{--em-size:56px}
 .ch-avatar{--em-size:54px}.gi-av{--em-size:46px}
 @media(max-width:480px){.tb-logo{--em-size:34px}.logo-box{--em-size:48px}.gc-avatar{--em-size:48px}}
+
+/* HOP GLORY premium page navigation */
+.hgp-link{display:flex;align-items:center;gap:9px;width:100%;padding:11px 13px;border:1px solid rgba(216,207,188,.18);border-radius:11px;background:linear-gradient(120deg,rgba(216,207,188,.12),rgba(86,84,73,.24));color:#fffbf4;text-decoration:none;font-size:11.5px;font-weight:800;letter-spacing:.25px;box-shadow:inset 0 1px rgba(255,251,244,.08),0 7px 18px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,box-shadow .2s}
+.hgp-link i{width:18px;text-align:center;color:#d8cfbc}
+.hgp-link:hover{transform:translateY(-2px);border-color:rgba(216,207,188,.48);box-shadow:0 10px 24px rgba(216,207,188,.1)}
+.hgp-link.current{background:linear-gradient(120deg,rgba(216,207,188,.24),rgba(86,84,73,.34));border-color:rgba(216,207,188,.38)}
+.hgp-page-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hgp-page-links .hgp-link{width:auto;min-height:38px;padding:8px 12px}
+
+.actions a.btn{position:relative;overflow:hidden}
+.actions a.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-120%);transition:transform .45s}
+.actions a.btn:hover:after{transform:translateX(120%)}
 </style>
 </head>
 <body>
@@ -177,7 +189,8 @@ img[src*="logo.png"], img[src*="guild-emblem"]{
       </div>
     </div>
     <div class="actions">
-      <a class="btn" href="/dashboard"><i class="fa-solid fa-shield-halved"></i>Guild Panel</a>
+      <a class="btn" href="https://hop-glory-bot.up.railway.app/dashboard"><i class="fa-solid fa-shield-halved"></i>Guild Panel</a>
+      <a class="btn" href="https://hop-glory-bot.up.railway.app/admin-panel"><i class="fa-solid fa-user-shield"></i>Admin Panel</a>
       <button class="btn" id="pause-all"><i class="fa-solid fa-pause"></i>Pause all</button>
       <button class="btn" id="refresh"><i class="fa-solid fa-rotate"></i><span id="refresh-label">Refresh</span></button>
       <button class="btn primary" id="add-account"><i class="fa-solid fa-plus"></i>Add account</button>
@@ -567,7 +580,7 @@ async function load(){
   }catch(e){
     $("s-rate").textContent = "Sign in required";
     if(!allAccounts.length){
-      $("accounts").innerHTML = `<div class="empty">Could not load dashboard data. ${esc(e.message)} <a class="btn small" href="/">Sign In</a> <button class="btn small" onclick="load()">Try again</button></div>`;
+      $("accounts").innerHTML = `<div class="empty">Could not load dashboard data. ${esc(e.message)} <a class="btn small" href="https://hop-glory-bot.up.railway.app/">Sign In</a> <button class="btn small" onclick="load()">Try again</button></div>`;
     }
   } finally {
     _indexLoading = false;
